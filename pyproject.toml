@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "web2pc-mcp"
+version = "0.1.0"
+description = "Remote MCP bridge, local approval HUD, and Kill-Switch for web AI chats."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "an1zy" }]
+keywords = ["mcp", "model-context-protocol", "ai-agent", "claude", "logicc", "tunnel", "hud", "remote-mcp"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Build Tools",
+]
+dependencies = [
+    "mcp>=2.0.0",
+    "starlette>=0.40.0",
+    "uvicorn[standard]>=0.30.0",
+    "rich>=13.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "httpx>=0.27.0",
+]
+
+[project.scripts]
+web2pc-mcp = "web2pc_mcp.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/an1zy/web2pc-mcp"
+Repository = "https://github.com/an1zy/web2pc-mcp"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/web2pc_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
